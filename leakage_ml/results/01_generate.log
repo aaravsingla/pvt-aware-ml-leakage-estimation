@@ -1,0 +1,4 @@
+nmos_on: 10000 samples, 0 failed
+nmos_off: 10000 samples, 0 failed
+pmos_on: 10000 samples, 0 failed
+pmos_off: 10000 samples, 0 failed

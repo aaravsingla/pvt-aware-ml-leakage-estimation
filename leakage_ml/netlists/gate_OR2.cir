@@ -1,0 +1,33 @@
+* OR2 static leakage, inputs 00 (45nm_LP)
+.include 45nm_LP_param.pm
+.options gmin=1e-18 abstol=1e-18 reltol=1e-6 vntol=1e-9
+.options itl1=500
+.param n_vth0=5.76107833e-01
+.param n_toxe=1.97198589e-09
+.param n_ndep=3.00170510e+18
+.param n_u0=5.24997834e-02
+.param n_xj=1.50780047e-08
+.param p_vth0=-6.32467121e-01
+.param p_toxe=1.95432081e-09
+.param p_ndep=2.27567562e+18
+.param p_u0=2.21764791e-02
+.param p_xj=1.46718718e-08
+.temp 83.300096
+
+Vdd vdd 0 0.985805958
+Va a 0 0.000000000
+Vb b 0 0.000000000
+mpa y a vdd vdd pmos W=1.800e-07 L=4.500e-08 rgatemod=0 rbodymod=0
+mpb n1 b y vdd pmos W=1.800e-07 L=4.500e-08 rgatemod=0 rbodymod=0
+mna n1 a 0 0 nmos W=4.500e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mnb n1 b 0 0 nmos W=4.500e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mpinv out n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mninv out n1 0 0 nmos W=4.500e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+.nodeset v(n1)=0.985806 v(out)=0.000000
+
+.control
+set numdgt=12
+op
+print v(out) v(y) v(n1) i(vdd) i(va) i(vb)
+.endc
+.end

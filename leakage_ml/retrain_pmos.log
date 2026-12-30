@@ -1,0 +1,52 @@
+nohup: ignoring input
+pmos_off: train 10500 + extra 20000 = 30500, val 2250, test 1500 / 750
+pmos_off is: validation score 0.0905 -> 0.0600  => REPLACED
+/home/vedant/dvd-leakage/leakage_project_share_v6/leakage_ml/.venv/lib/python3.12/site-packages/sklearn/neural_network/_multilayer_perceptron.py:606: ConvergenceWarning: lbfgs failed to converge after 6000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=6000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+/home/vedant/dvd-leakage/leakage_project_share_v6/leakage_ml/.venv/lib/python3.12/site-packages/sklearn/neural_network/_multilayer_perceptron.py:606: ConvergenceWarning: lbfgs failed to converge after 6000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=6000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+/home/vedant/dvd-leakage/leakage_project_share_v6/leakage_ml/.venv/lib/python3.12/site-packages/sklearn/neural_network/_multilayer_perceptron.py:606: ConvergenceWarning: lbfgs failed to converge after 6000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=6000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+/home/vedant/dvd-leakage/leakage_project_share_v6/leakage_ml/.venv/lib/python3.12/site-packages/sklearn/neural_network/_multilayer_perceptron.py:606: ConvergenceWarning: lbfgs failed to converge after 6000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=6000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+/home/vedant/dvd-leakage/leakage_project_share_v6/leakage_ml/.venv/lib/python3.12/site-packages/sklearn/neural_network/_multilayer_perceptron.py:606: ConvergenceWarning: lbfgs failed to converge after 6000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=6000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+pmos_off ig: validation score 1.0003 -> 0.4286  => REPLACED
+    case terminal            set   version  n_train  replaced  median    p95    mean  r2_raw
+pmos_off       is            val   shipped    10500      True  0.0364  0.225  0.1021  0.9976
+pmos_off       is            val retrained    30500      True  0.0272 0.1323  0.0607  0.9983
+pmos_off       is   test uniform   shipped    10500      True 0.03687 0.1759 0.07724  0.9968
+pmos_off       is   test uniform retrained    30500      True 0.02526 0.1136 0.04852  0.9985
+pmos_off       is test near-rail   shipped    10500      True 0.03687  0.192 0.07459  0.9964
+pmos_off       is test near-rail retrained    30500      True 0.02414 0.1418  0.1269  0.9989
+pmos_off       ig            val   shipped    10500      True 0.04555  21.96     394  0.9839
+pmos_off       ig            val retrained    30500      True 0.03829  4.798   23.01  0.9922
+pmos_off       ig   test uniform   shipped    10500      True 0.03424 0.1575   0.187  0.9928
+pmos_off       ig   test uniform retrained    30500      True 0.02903 0.1144 0.04545  0.9967
+pmos_off       ig test near-rail   shipped    10500      True  0.6194  737.7    1597  0.9775
+pmos_off       ig test near-rail retrained    30500      True  0.6075  98.39   39.73  0.9857

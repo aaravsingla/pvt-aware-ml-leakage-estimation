@@ -1,0 +1,4 @@
+pmos_on   PolyRidge    val mean-median err 9.370%  mean-p95 63.280%  (679s)
+pmos_on   RandomForest val mean-median err 6.616%  mean-p95 43.847%  (149s)
+pmos_on   LightGBM     val mean-median err 3.462%  mean-p95 52.681%  (372s)
+pmos_on   MLP          val mean-median err 0.977%  mean-p95 29.473%  (2496s)

@@ -1,0 +1,27 @@
+* PMOS_OFF single-transistor leakage characterisation (45nm_LP)
+.include 45nm_LP_param.pm
+.options gmin=1e-18 abstol=1e-18 reltol=1e-6 vntol=1e-9
+.param n_vth0=6.22610000e-01
+.param n_toxe=1.80000000e-09
+.param n_ndep=3.24000000e+18
+.param n_u0=4.90000000e-02
+.param n_xj=1.40000000e-08
+.param p_vth0=-6.20589739e-01
+.param p_toxe=1.98686263e-09
+.param p_ndep=2.54366969e+18
+.param p_u0=2.27398703e-02
+.param p_xj=1.50181739e-08
+.temp 92.439772
+
+M1 drain gate source body pmos W=1.990897e-07 L=4.500e-08 rgatemod=0 rbodymod=0
+Vd drain  0 0.455299062
+Vg gate   0 0.953841182
+Vs source 0 0.137824332
+Vb body   0 0.953841182
+
+.control
+set numdgt=12
+op
+print i(vd) i(vg) i(vs) i(vb)
+.endc
+.end

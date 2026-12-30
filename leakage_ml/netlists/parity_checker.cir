@@ -1,0 +1,5791 @@
+* 8-bit parity checker (d0..d7 + p), 32 x NAND2 (45nm_LP)
+.include 45nm_LP_param.pm
+.options gmin=1e-18 abstol=1e-18 reltol=1e-6 vntol=1e-9
+.options itl1=500
+.param n_vth0=5.76107833e-01
+.param n_toxe=1.97198589e-09
+.param n_ndep=3.00170510e+18
+.param n_u0=5.24997834e-02
+.param n_xj=1.50780047e-08
+.param p_vth0=-6.32467121e-01
+.param p_toxe=1.95432081e-09
+.param p_ndep=2.27567562e+18
+.param p_u0=2.21764791e-02
+.param p_xj=1.46718718e-08
+.temp 83.300096
+
+Vdd vdd 0 0.985805958
+Vd0 d0 0 0
+Vd1 d1 0 0
+Vd2 d2 0 0
+Vd3 d3 0 0
+Vd4 d4 0 0
+Vd5 d5 0 0
+Vd6 d6 0 0
+Vd7 d7 0 0
+Vp p 0 0
+mx0_g1_mpa x0_n1 d0 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g1_mpb x0_n1 d1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g1_mna x0_n1 d0 x0_g1_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g1_mnb x0_g1_x d1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g2_mpa x0_n2 d0 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g2_mpb x0_n2 x0_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g2_mna x0_n2 d0 x0_g2_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g2_mnb x0_g2_x x0_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g3_mpa x0_n3 d1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g3_mpb x0_n3 x0_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g3_mna x0_n3 d1 x0_g3_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g3_mnb x0_g3_x x0_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g4_mpa s0 x0_n2 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g4_mpb s0 x0_n3 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g4_mna s0 x0_n2 x0_g4_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx0_g4_mnb x0_g4_x x0_n3 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g1_mpa x1_n1 d2 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g1_mpb x1_n1 d3 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g1_mna x1_n1 d2 x1_g1_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g1_mnb x1_g1_x d3 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g2_mpa x1_n2 d2 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g2_mpb x1_n2 x1_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g2_mna x1_n2 d2 x1_g2_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g2_mnb x1_g2_x x1_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g3_mpa x1_n3 d3 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g3_mpb x1_n3 x1_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g3_mna x1_n3 d3 x1_g3_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g3_mnb x1_g3_x x1_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g4_mpa s1 x1_n2 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g4_mpb s1 x1_n3 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g4_mna s1 x1_n2 x1_g4_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx1_g4_mnb x1_g4_x x1_n3 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g1_mpa x2_n1 d4 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g1_mpb x2_n1 d5 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g1_mna x2_n1 d4 x2_g1_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g1_mnb x2_g1_x d5 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g2_mpa x2_n2 d4 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g2_mpb x2_n2 x2_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g2_mna x2_n2 d4 x2_g2_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g2_mnb x2_g2_x x2_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g3_mpa x2_n3 d5 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g3_mpb x2_n3 x2_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g3_mna x2_n3 d5 x2_g3_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g3_mnb x2_g3_x x2_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g4_mpa s2 x2_n2 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g4_mpb s2 x2_n3 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g4_mna s2 x2_n2 x2_g4_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx2_g4_mnb x2_g4_x x2_n3 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g1_mpa x3_n1 d6 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g1_mpb x3_n1 d7 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g1_mna x3_n1 d6 x3_g1_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g1_mnb x3_g1_x d7 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g2_mpa x3_n2 d6 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g2_mpb x3_n2 x3_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g2_mna x3_n2 d6 x3_g2_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g2_mnb x3_g2_x x3_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g3_mpa x3_n3 d7 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g3_mpb x3_n3 x3_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g3_mna x3_n3 d7 x3_g3_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g3_mnb x3_g3_x x3_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g4_mpa s3 x3_n2 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g4_mpb s3 x3_n3 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g4_mna s3 x3_n2 x3_g4_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx3_g4_mnb x3_g4_x x3_n3 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g1_mpa x4_n1 s0 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g1_mpb x4_n1 s1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g1_mna x4_n1 s0 x4_g1_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g1_mnb x4_g1_x s1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g2_mpa x4_n2 s0 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g2_mpb x4_n2 x4_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g2_mna x4_n2 s0 x4_g2_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g2_mnb x4_g2_x x4_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g3_mpa x4_n3 s1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g3_mpb x4_n3 x4_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g3_mna x4_n3 s1 x4_g3_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g3_mnb x4_g3_x x4_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g4_mpa s4 x4_n2 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g4_mpb s4 x4_n3 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g4_mna s4 x4_n2 x4_g4_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx4_g4_mnb x4_g4_x x4_n3 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g1_mpa x5_n1 s2 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g1_mpb x5_n1 s3 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g1_mna x5_n1 s2 x5_g1_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g1_mnb x5_g1_x s3 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g2_mpa x5_n2 s2 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g2_mpb x5_n2 x5_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g2_mna x5_n2 s2 x5_g2_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g2_mnb x5_g2_x x5_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g3_mpa x5_n3 s3 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g3_mpb x5_n3 x5_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g3_mna x5_n3 s3 x5_g3_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g3_mnb x5_g3_x x5_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g4_mpa s5 x5_n2 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g4_mpb s5 x5_n3 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g4_mna s5 x5_n2 x5_g4_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx5_g4_mnb x5_g4_x x5_n3 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g1_mpa x6_n1 s4 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g1_mpb x6_n1 s5 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g1_mna x6_n1 s4 x6_g1_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g1_mnb x6_g1_x s5 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g2_mpa x6_n2 s4 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g2_mpb x6_n2 x6_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g2_mna x6_n2 s4 x6_g2_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g2_mnb x6_g2_x x6_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g3_mpa x6_n3 s5 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g3_mpb x6_n3 x6_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g3_mna x6_n3 s5 x6_g3_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g3_mnb x6_g3_x x6_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g4_mpa s6 x6_n2 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g4_mpb s6 x6_n3 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g4_mna s6 x6_n2 x6_g4_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx6_g4_mnb x6_g4_x x6_n3 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g1_mpa x7_n1 s6 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g1_mpb x7_n1 p vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g1_mna x7_n1 s6 x7_g1_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g1_mnb x7_g1_x p 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g2_mpa x7_n2 s6 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g2_mpb x7_n2 x7_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g2_mna x7_n2 s6 x7_g2_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g2_mnb x7_g2_x x7_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g3_mpa x7_n3 p vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g3_mpb x7_n3 x7_n1 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g3_mna x7_n3 p x7_g3_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g3_mnb x7_g3_x x7_n1 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g4_mpa err x7_n2 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g4_mpb err x7_n3 vdd vdd pmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g4_mna err x7_n2 x7_g4_x 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+mx7_g4_mnb x7_g4_x x7_n3 0 0 nmos W=9.000e-08 L=4.500e-08 rgatemod=0 rbodymod=0
+
+.control
+set numdgt=12
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.000000000
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.000000000
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.000000000
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.000000000
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.000000000
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.000000000
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.000000000
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.000000000
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.000000000
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+alter vd0 = 0.985805958
+alter vd1 = 0.985805958
+alter vd2 = 0.985805958
+alter vd3 = 0.985805958
+alter vd4 = 0.985805958
+alter vd5 = 0.985805958
+alter vd6 = 0.985805958
+alter vd7 = 0.985805958
+alter vp = 0.985805958
+op
+print v(err) i(vdd) i(vd0) i(vd1) i(vd2) i(vd3) i(vd4) i(vd5) i(vd6) i(vd7) i(vp)
+.endc
+.end

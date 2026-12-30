@@ -1,0 +1,6 @@
+pmos_off: chosen model is LightGBM, refitting the MLP
+pmos_off id: 5 seeds done
+pmos_off ig: 5 seeds done
+pmos_off is: 5 seeds done
+pmos_off ib: 5 seeds done
+pmos_off: val mean-median LightGBM 0.0446 -> ensemble 0.0234

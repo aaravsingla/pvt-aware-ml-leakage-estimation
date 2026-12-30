@@ -1,0 +1,4 @@
+nmos_off  PolyRidge    val mean-median err 31.459%  mean-p95 2824.882%  (682s)
+nmos_off  RandomForest val mean-median err 8.731%  mean-p95 67.051%  (191s)
+nmos_off  LightGBM     val mean-median err 5.121%  mean-p95 73.662%  (352s)
+nmos_off  MLP          val mean-median err 4.425%  mean-p95 779.941%  (2913s)
